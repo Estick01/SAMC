@@ -1,11 +1,11 @@
 # Robots.txt for SAMC Barbers Exclusive
-# https://samcbarbers.com/
+# https://www.elbarberodelaelite.com/
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://samcbarbers.com/sitemap.xml
+Sitemap: https://www.elbarberodelaelite.com/sitemap.xml
 
 # Disallow admin/private areas
 Disallow: /admin/

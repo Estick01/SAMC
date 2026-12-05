@@ -6,6 +6,10 @@
     RewriteEngine On
     RewriteBase /
     
+    # Una sola dirección oficial: el dominio sin www pasa a https://www (301)
+    RewriteCond %{HTTP_HOST} ^elbarberodelaelite\.com$ [NC]
+    RewriteRule ^ https://www.elbarberodelaelite.com%{REQUEST_URI} [L,R=301]
+    
     # Force HTTPS (uncomment when SSL is configured)
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

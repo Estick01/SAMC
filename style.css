@@ -282,7 +282,7 @@ h1, h2, h3 {
 }
 
 .main-header.is-scrolled .header-pill {
-    width: min(980px, 100%);
+    width: min(1040px, 100%);
     background: rgba(12, 12, 12, 0.72);
 }
 
@@ -312,7 +312,16 @@ h1, h2, h3 {
     border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.main-nav { display: flex; gap: 4px; }
+.main-nav { display: flex; gap: 4px; flex-shrink: 0; }
+
+/* Nothing in the pill may squeeze: links never break onto two lines */
+.logo,
+.header-actions { flex-shrink: 0; }
+.main-nav a { white-space: nowrap; }
+
+/* The pill narrows on scroll; the tagline steps aside so the links keep their room */
+.sub-text-logo { transition: opacity 0.3s, max-width 0.5s var(--spring-smooth), padding 0.5s, margin 0.5s; max-width: 260px; overflow: hidden; }
+.main-header.is-scrolled .sub-text-logo { opacity: 0; max-width: 0; padding-left: 0; border-left-width: 0; margin-left: -10px; }
 
 .main-nav a {
     position: relative;
@@ -636,8 +645,13 @@ body.is-ready .hero__bg img { transform: scale(1.02); }
 /* =========================================================
    RESPONSIVE (layout)
    ========================================================= */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
     .sub-text-logo { display: none; }
+    .main-nav { gap: 2px; }
+    .main-nav a { padding: 9px 11px; }
+}
+
+@media (max-width: 1080px) {
     .hero__inner { flex-direction: column; align-items: flex-start; }
 }
 
